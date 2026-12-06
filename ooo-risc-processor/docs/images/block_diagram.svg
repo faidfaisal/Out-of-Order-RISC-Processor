@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" width="1240" height="640" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/>
+    </marker>
+    <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#257de0"/>
+    </marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d6453d"/>
+    </marker>
+    <style>
+      .bg   { fill:#ffffff; }
+      .box  { fill:#f6f8fa; stroke:#57606a; stroke-width:1.4; rx:8; }
+      .fe   { fill:#eaf2fd; stroke:#257de0; stroke-width:1.4; }
+      .q    { fill:#fff4ec; stroke:#e5672a; stroke-width:1.4; }
+      .ex   { fill:#e9f8f3; stroke:#00a07f; stroke-width:1.4; }
+      .mem  { fill:#f4f0fd; stroke:#6a4ce2; stroke-width:1.4; }
+      .rob  { fill:#fdf6e3; stroke:#c98a00; stroke-width:1.4; }
+      .cell { fill:#ffffff; stroke:#c98a00; stroke-width:0.8; }
+      .slot { fill:#ffffff; stroke:#e5672a; stroke-width:0.8; }
+      .t    { font-size:14px; font-weight:700; fill:#1f2328; }
+      .s    { font-size:11px; fill:#57606a; }
+      .lbl  { font-size:11px; fill:#4a4a4a; font-style:italic; }
+      .ln   { stroke:#4a4a4a; stroke-width:1.5; fill:none; }
+      .cdb  { stroke:#257de0; stroke-width:5; fill:none; stroke-linecap:round; }
+      .cdbl { stroke:#257de0; stroke-width:1.6; fill:none; }
+      .fl   { stroke:#d6453d; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1240" height="640"/>
+  <text x="20" y="28" class="t" style="font-size:18px">Out-of-Order RISC Core: Tomasulo + Reorder Buffer</text>
+  <text x="20" y="46" class="s">single-issue in-order front end · out-of-order issue/execute/complete · in-order commit · 2-way set-associative L1 D-cache</text>
+
+  <!-- mispredict flush path -->
+  <path class="fl" d="M1010,96 L1010,66 L125,66 L125,90" marker-end="url(#arR)"/>
+  <text x="430" y="61" class="lbl" fill="#d6453d" style="fill:#d6453d">mispredict at commit: flush pipeline, redirect PC</text>
+
+  <!-- ===================== FRONT END ===================== -->
+  <rect class="fe" x="30" y="92" width="190" height="104" rx="8"/>
+  <text x="44" y="114" class="t">Fetch</text>
+  <text x="44" y="134" class="s">PC + 16 KiB instruction ROM</text>
+  <text x="44" y="151" class="s">pre-decode branch predictor:</text>
+  <text x="44" y="167" class="s">JAL taken, BTFN for branches</text>
+  <text x="44" y="183" class="s">stops after ECALL</text>
+
+  <rect class="fe" x="246" y="104" width="34" height="80" rx="4"/>
+  <text x="263" y="148" class="s" text-anchor="middle" transform="rotate(-90 263 144)">IF/ID</text>
+
+  <rect class="fe" x="306" y="92" width="150" height="104" rx="8"/>
+  <text x="320" y="114" class="t">Decode</text>
+  <text x="320" y="134" class="s">RV32I + MUL subset</text>
+  <text x="320" y="151" class="s">immediate generation</text>
+  <text x="320" y="167" class="s">FU class / operand select</text>
+
+  <rect class="fe" x="482" y="92" width="270" height="104" rx="8"/>
+  <text x="496" y="114" class="t">Rename / Dispatch</text>
+  <rect x="496" y="124" width="112" height="60" rx="5" fill="#ffffff" stroke="#257de0"/>
+  <text x="552" y="146" class="s" text-anchor="middle" style="font-weight:700;fill:#1f2328">RAT</text>
+  <text x="552" y="162" class="s" text-anchor="middle">32 x {busy, tag}</text>
+  <text x="552" y="176" class="s" text-anchor="middle">cleared on flush</text>
+  <rect x="624" y="124" width="114" height="60" rx="5" fill="#ffffff" stroke="#257de0"/>
+  <text x="681" y="146" class="s" text-anchor="middle" style="font-weight:700;fill:#1f2328">ARF</text>
+  <text x="681" y="162" class="s" text-anchor="middle">32 x 32-bit</text>
+  <text x="681" y="176" class="s" text-anchor="middle">committed state</text>
+
+  <path class="ln" d="M220,144 L244,144" marker-end="url(#ar)"/>
+  <path class="ln" d="M280,144 L304,144" marker-end="url(#ar)"/>
+  <path class="ln" d="M456,144 L480,144" marker-end="url(#ar)"/>
+
+  <!-- ===================== ROB ===================== -->
+  <rect class="rob" x="830" y="96" width="360" height="150" rx="8"/>
+  <text x="844" y="118" class="t">Reorder Buffer (16 entries)</text>
+  <text x="844" y="136" class="s">in-order allocate · out-of-order complete · in-order retire</text>
+  <g>
+    <rect class="cell" x="846" y="148" width="20" height="30"/><rect class="cell" x="866" y="148" width="20" height="30"/>
+    <rect class="cell" x="886" y="148" width="20" height="30"/><rect class="cell" x="906" y="148" width="20" height="30"/>
+    <rect class="cell" x="926" y="148" width="20" height="30"/><rect class="cell" x="946" y="148" width="20" height="30"/>
+    <rect class="cell" x="966" y="148" width="20" height="30"/><rect class="cell" x="986" y="148" width="20" height="30"/>
+    <rect class="cell" x="1006" y="148" width="20" height="30"/><rect class="cell" x="1026" y="148" width="20" height="30"/>
+    <rect class="cell" x="1046" y="148" width="20" height="30"/><rect class="cell" x="1066" y="148" width="20" height="30"/>
+    <rect class="cell" x="1086" y="148" width="20" height="30"/><rect class="cell" x="1106" y="148" width="20" height="30"/>
+    <rect class="cell" x="1126" y="148" width="20" height="30"/><rect class="cell" x="1146" y="148" width="20" height="30"/>
+    <rect x="866" y="148" width="20" height="30" fill="#f2c45a" stroke="#c98a00"/>
+    <rect x="886" y="148" width="20" height="30" fill="#f2c45a" stroke="#c98a00"/>
+    <rect x="906" y="148" width="20" height="30" fill="#f9e2a6" stroke="#c98a00"/>
+    <rect x="926" y="148" width="20" height="30" fill="#f2c45a" stroke="#c98a00"/>
+    <rect x="946" y="148" width="20" height="30" fill="#f9e2a6" stroke="#c98a00"/>
+    <rect x="966" y="148" width="20" height="30" fill="#f9e2a6" stroke="#c98a00"/>
+  </g>
+  <text x="876" y="194" class="s" text-anchor="middle">head</text>
+  <text x="976" y="194" class="s" text-anchor="middle">tail</text>
+  <text x="1000" y="214" class="s">entry: pc · rd · value · done · issued ·</text>
+  <text x="1000" y="230" class="s">store · halt · mispredict · redirect PC</text>
+  <rect x="846" y="204" width="12" height="10" fill="#f2c45a" stroke="#c98a00"/><text x="862" y="213" class="s">done</text>
+  <rect x="900" y="204" width="12" height="10" fill="#f9e2a6" stroke="#c98a00"/><text x="916" y="213" class="s">in flight</text>
+
+  <!-- allocate + commit arrows between rename and ROB -->
+  <path class="ln" d="M752,118 L828,118" marker-end="url(#ar)"/>
+  <text x="760" y="112" class="lbl">allocate</text>
+  <path class="ln" d="M828,176 L752,176" marker-end="url(#ar)"/>
+  <text x="762" y="192" class="lbl">commit</text>
+  <text x="762" y="205" class="lbl">→ ARF</text>
+
+  <!-- ===================== DISPATCH FAN-OUT ===================== -->
+  <path class="ln" d="M617,196 L617,224 L150,224 L150,256" marker-end="url(#ar)"/>
+  <path class="ln" d="M390,224 L390,256" marker-end="url(#ar)"/>
+  <path class="ln" d="M617,224 L635,224 L635,256" marker-end="url(#ar)"/>
+  <text x="166" y="218" class="lbl">dispatch (1 / cycle): operands as value or ROB tag</text>
+
+  <!-- ===================== QUEUES ===================== -->
+  <rect class="q" x="60" y="258" width="190" height="86" rx="8"/>
+  <text x="74" y="280" class="t">RS — ALU (4)</text>
+  <rect class="slot" x="74" y="292" width="38" height="20"/><rect class="slot" x="114" y="292" width="38" height="20"/>
+  <rect class="slot" x="154" y="292" width="38" height="20"/><rect class="slot" x="194" y="292" width="38" height="20"/>
+  <text x="74" y="332" class="s">oldest-ready-first select</text>
+
+  <rect class="q" x="300" y="258" width="180" height="86" rx="8"/>
+  <text x="314" y="280" class="t">RS — MUL (2)</text>
+  <rect class="slot" x="314" y="292" width="38" height="20"/><rect class="slot" x="354" y="292" width="38" height="20"/>
+  <text x="314" y="332" class="s">wakeup + select same cycle</text>
+
+  <rect class="q" x="530" y="258" width="230" height="86" rx="8"/>
+  <text x="544" y="280" class="t">Load/Store Queue (8)</text>
+  <rect class="slot" x="544" y="292" width="24" height="20"/><rect class="slot" x="570" y="292" width="24" height="20"/>
+  <rect class="slot" x="596" y="292" width="24" height="20"/><rect class="slot" x="622" y="292" width="24" height="20"/>
+  <rect class="slot" x="648" y="292" width="24" height="20"/><rect class="slot" x="674" y="292" width="24" height="20"/>
+  <rect class="slot" x="700" y="292" width="24" height="20"/><rect class="slot" x="726" y="292" width="24" height="20"/>
+  <text x="544" y="332" class="s">program order · stores write at commit</text>
+
+  <path class="ln" d="M155,344 L155,384" marker-end="url(#ar)"/>
+  <path class="ln" d="M390,344 L390,384" marker-end="url(#ar)"/>
+  <path class="ln" d="M645,344 L645,384" marker-end="url(#ar)"/>
+  <text x="162" y="362" class="lbl">issue</text>
+  <text x="397" y="362" class="lbl">issue</text>
+  <text x="652" y="362" class="lbl">head</text>
+
+  <!-- ===================== EXECUTION ===================== -->
+  <rect class="ex" x="60" y="386" width="190" height="74" rx="8"/>
+  <text x="74" y="408" class="t">ALU</text>
+  <text x="74" y="427" class="s">1 cycle · add/sub/logic/shift</text>
+  <text x="74" y="443" class="s">branch + JAL/JALR resolution</text>
+
+  <rect class="ex" x="300" y="386" width="180" height="74" rx="8"/>
+  <text x="314" y="408" class="t">Multiplier</text>
+  <text x="314" y="427" class="s">4 cycles · MUL/MULH/</text>
+  <text x="314" y="443" class="s">MULHSU/MULHU</text>
+
+  <rect class="ex" x="530" y="386" width="230" height="74" rx="8"/>
+  <text x="544" y="408" class="t">Load/Store Unit</text>
+  <text x="544" y="427" class="s">AGU · loads speculative</text>
+  <text x="544" y="443" class="s">drains in-flight load on flush</text>
+
+  <!-- ===================== MEMORY ===================== -->
+  <rect class="mem" x="830" y="300" width="200" height="140" rx="8"/>
+  <text x="844" y="322" class="t">L1 D-Cache</text>
+  <text x="844" y="341" class="s">2-way set-associative</text>
+  <text x="844" y="357" class="s">16 sets x 16 B lines (512 B)</text>
+  <text x="844" y="373" class="s">LRU · write-back · write-allocate</text>
+  <text x="844" y="389" class="s">1-cycle hit · blocking miss FSM</text>
+  <text x="844" y="405" class="s">dirty-victim write-back</text>
+  <text x="844" y="421" class="s">flush port (end of test)</text>
+
+  <rect class="mem" x="1062" y="300" width="128" height="140" rx="8"/>
+  <text x="1076" y="322" class="t">Main Memory</text>
+  <text x="1076" y="341" class="s">64 KiB</text>
+  <text x="1076" y="357" class="s">10-cycle latency</text>
+  <text x="1076" y="373" class="s">line transfers</text>
+
+  <path class="ln" d="M760,410 L790,410 L790,370 L828,370" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <text x="768" y="395" class="lbl">req/resp</text>
+  <path class="ln" d="M1030,370 L1060,370" marker-end="url(#ar)" marker-start="url(#ar)"/>
+
+  <!-- ===================== CDB ===================== -->
+  <path class="ln" d="M155,460 L155,496" marker-end="url(#ar)"/>
+  <path class="ln" d="M390,460 L390,496" marker-end="url(#ar)"/>
+  <path class="ln" d="M645,460 L645,496" marker-end="url(#ar)"/>
+
+  <rect x="60" y="498" width="700" height="34" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.4"/>
+  <text x="410" y="520" class="s" text-anchor="middle" style="font-weight:700;fill:#1f2328">CDB arbiter — priority LSU &gt; MUL &gt; ALU (losers hold their result and retry)</text>
+
+  <path class="cdb" d="M40,568 L1205,568"/>
+  <path class="cdbl" d="M410,532 L410,562" marker-end="url(#arB)"/>
+  <text x="560" y="592" class="t" style="fill:#257de0">Common Data Bus {tag, value, mispredict, redirect PC}</text>
+
+  <!-- wakeup paths -->
+  <path class="cdbl" d="M40,568 L40,300 L58,300" marker-end="url(#arB)"/>
+  <path class="cdbl" d="M40,374 L275,374 L275,300 L298,300" marker-end="url(#arB)"/>
+  <path class="cdbl" d="M275,374 L510,374 L510,300 L528,300" marker-end="url(#arB)"/>
+  <path class="cdbl" d="M1205,568 L1205,260 L1150,260 L1150,248" marker-end="url(#arB)"/>
+  <text x="1080" y="275" class="lbl" style="fill:#257de0">writeback</text>
+  <text x="44" y="618" class="lbl" style="fill:#257de0">wakeup: every waiting RS / LSQ operand compares its tag against the CDB each cycle; the CDB is also bypassed into rename/dispatch</text>
+</svg>
