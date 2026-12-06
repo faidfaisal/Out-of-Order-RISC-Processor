@@ -1,11 +1,5 @@
 # Out-of-Order RISC Processor with 2-Way Set-Associative Cache
 
-[![CI](https://github.com/faidfaisal/out-of-order-risc-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/faidfaisal/out-of-order-risc-processor/actions/workflows/ci.yml)
-![Language](https://img.shields.io/badge/RTL-SystemVerilog-1f6feb)
-![Simulator](https://img.shields.io/badge/sim-Verilator%205-2ea043)
-![Tools](https://img.shields.io/badge/tools-Vivado-orange)
-![License](https://img.shields.io/badge/license-MIT-lightgrey)
-
 A pipelined, out-of-order RISC processor written in SystemVerilog. It implements the **Tomasulo
 algorithm with a reorder buffer**: register renaming, reservation stations, dynamic scheduling,
 a common data bus, in-order retirement with precise branch-mispredict recovery, and a
