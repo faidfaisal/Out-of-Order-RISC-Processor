@@ -1,0 +1,11 @@
+build/
+obj_dir/
+*.vcd
+*.fst
+*.log
+*.jou
+*.str
+__pycache__/
+.Xil/
+vivado/
+*.memdump.hex
