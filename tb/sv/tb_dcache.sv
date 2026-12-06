@@ -15,7 +15,6 @@
 //
 // Run:  make test-cache   (Verilator --binary --timing)
 // =============================================================================
-`timescale 1ns/1ps
 module tb_dcache;
 
   localparam int SETS       = 4;
@@ -62,6 +61,7 @@ module tb_dcache;
   logic [31:0] shadow [MEM_WORDS];
   int errors = 0;
   int checks = 0;
+  int mem_errors = 0;
 
   task automatic access(input logic we, input logic [31:0] addr,
                         input logic [31:0] wdata, output logic [31:0] rdata);
@@ -76,6 +76,8 @@ module tb_dcache;
     do @(negedge clk); while (!resp_valid);
     rdata = resp_rdata;
     if (we) shadow[addr[31:2]] = wdata;
+    @(posedge clk);                 // let the cache retire the access (counters update here)
+    #1;
   endtask
 
   task automatic rd_check(input logic [31:0] addr, input string tag);
@@ -162,6 +164,7 @@ module tb_dcache;
              100.0 * real'(int'(hits) - h0) / real'(int'(hits) - h0 + int'(misses) - m0));
 
     // T6: flush and compare backing memory
+    mem_errors = 0;
     @(negedge clk) flush_req = 1'b1;
     while (!flush_done) @(negedge clk);
     flush_req = 1'b0;
@@ -170,11 +173,12 @@ module tb_dcache;
       checks++;
       if (u_mem.mem[i] !== shadow[i]) begin
         errors++;
-        if (errors < 10)
+        mem_errors++;
+        if (mem_errors < 10)
           $display("  [T6] MEMORY MISMATCH word %0d: mem=%08h exp=%08h", i, u_mem.mem[i], shadow[i]);
       end
     end
-    $display("  [T6] flush: backing memory %s shadow model", errors == 0 ? "matches" : "DIFFERS from");
+    $display("  [T6] flush: backing memory %s shadow model (%0d words)", mem_errors == 0 ? "matches" : "DIFFERS from", MEM_WORDS);
 
     $display("tb_dcache: %0d checks, %0d errors -> %s", checks, errors, errors == 0 ? "PASS" : "FAIL");
     if (errors != 0) $fatal(1, "dcache unit test failed");
