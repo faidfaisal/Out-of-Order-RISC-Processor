@@ -1,6 +1,6 @@
-# Out-of-Order RISC Processor with 2-Way Set-Associative Cache
+﻿# Out-of-Order RISC Processor with 2-Way Set-Associative Cache
 
-[![CI](https://github.com/faidfaisal/ooo-risc-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/faidfaisal/ooo-risc-processor/actions/workflows/ci.yml)
+[![CI](https://github.com/faidfaisal/out-of-order-risc-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/faidfaisal/out-of-order-risc-processor/actions/workflows/ci.yml)
 ![Language](https://img.shields.io/badge/RTL-SystemVerilog-1f6feb)
 ![Simulator](https://img.shields.io/badge/sim-Verilator%205-2ea043)
 ![Tools](https://img.shields.io/badge/tools-Vivado-orange)
@@ -71,9 +71,9 @@ benchmark suite and a constrained-random program generator.
 ### Pipeline
 
 ```
- Fetch ─▶ IF/ID ─▶ Decode ─▶ Rename/Dispatch ─▶ RS / LSQ ─▶ Execute ─▶ CDB ─▶ ROB ─▶ Commit
-   ▲                              │                                               │
-   └──────────── redirect on mispredict (flush at commit) ◀────────────────────────┘
+ Fetch â”€â–¶ IF/ID â”€â–¶ Decode â”€â–¶ Rename/Dispatch â”€â–¶ RS / LSQ â”€â–¶ Execute â”€â–¶ CDB â”€â–¶ ROB â”€â–¶ Commit
+   â–²                              â”‚                                               â”‚
+   â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ redirect on mispredict (flush at commit) â—€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 1. **Fetch** ([`fetch.sv`](rtl/fetch.sv)) reads one instruction per cycle. A pre-decoder predicts
@@ -299,41 +299,41 @@ This creates `vivado/ooo_risc.xpr` with `core_top` as the synthesis top and
 
 ```
 .
-├── rtl/
-│   ├── core_pkg.sv             parameters, micro-op / RS / LSQ / CDB types
-│   ├── fetch.sv                PC, instruction ROM, static predictor, IF/ID
-│   ├── decoder.sv              RV32IM-subset decoder
-│   ├── rat.sv                  register alias table
-│   ├── regfile.sv              architectural register file
-│   ├── rob.sv                  reorder buffer, commit, flush, oldest-unissued tracking
-│   ├── reservation_station.sv  wakeup / select, oldest-ready-first
-│   ├── alu_unit.sv             ALU + branch resolution
-│   ├── mul_unit.sv             multi-cycle multiplier
-│   ├── lsq.sv                  load/store queue + LSU
-│   ├── cdb_arbiter.sv          common data bus arbitration
-│   ├── dcache.sv               2-way set-associative L1 D-cache
-│   ├── main_memory.sv          fixed-latency backing memory
-│   ├── core_top.sv             core integration, rename/dispatch, perf counters
-│   └── soc_top.sv              core + cache + memory
-├── tb/
-│   ├── cpp/tb_soc.cpp          Verilator co-simulation harness
-│   ├── cpp/iss.h               golden instruction-set simulator
-│   ├── cpp/iss_main.cpp        standalone ISS runner
-│   ├── sv/tb_dcache.sv         self-checking cache testbench
-│   └── sv/tb_soc.sv            SystemVerilog system testbench (xsim / GUI)
-├── sw/bench/                   benchmark programs (assembly)
-├── scripts/
-│   ├── rvasm.py                two-pass assembler
-│   ├── gen_random.py           constrained-random program generator
-│   ├── pyiss.py                independent Python ISA model
-│   ├── iss_diff.py             golden-model self-check
-│   ├── expected.py             reference answers for the benchmarks
-│   ├── run_regression.py       regression runner -> results/results.json
-│   ├── make_plots.py           figures -> docs/images/
-│   └── update_readme.py        results tables -> README.md
-├── fpga/create_project.tcl     Vivado project
-├── docs/                       architecture notes and diagrams
-└── .github/workflows/ci.yml    lint, unit test, regression, results on every push
+â”œâ”€â”€ rtl/
+â”‚   â”œâ”€â”€ core_pkg.sv             parameters, micro-op / RS / LSQ / CDB types
+â”‚   â”œâ”€â”€ fetch.sv                PC, instruction ROM, static predictor, IF/ID
+â”‚   â”œâ”€â”€ decoder.sv              RV32IM-subset decoder
+â”‚   â”œâ”€â”€ rat.sv                  register alias table
+â”‚   â”œâ”€â”€ regfile.sv              architectural register file
+â”‚   â”œâ”€â”€ rob.sv                  reorder buffer, commit, flush, oldest-unissued tracking
+â”‚   â”œâ”€â”€ reservation_station.sv  wakeup / select, oldest-ready-first
+â”‚   â”œâ”€â”€ alu_unit.sv             ALU + branch resolution
+â”‚   â”œâ”€â”€ mul_unit.sv             multi-cycle multiplier
+â”‚   â”œâ”€â”€ lsq.sv                  load/store queue + LSU
+â”‚   â”œâ”€â”€ cdb_arbiter.sv          common data bus arbitration
+â”‚   â”œâ”€â”€ dcache.sv               2-way set-associative L1 D-cache
+â”‚   â”œâ”€â”€ main_memory.sv          fixed-latency backing memory
+â”‚   â”œâ”€â”€ core_top.sv             core integration, rename/dispatch, perf counters
+â”‚   â””â”€â”€ soc_top.sv              core + cache + memory
+â”œâ”€â”€ tb/
+â”‚   â”œâ”€â”€ cpp/tb_soc.cpp          Verilator co-simulation harness
+â”‚   â”œâ”€â”€ cpp/iss.h               golden instruction-set simulator
+â”‚   â”œâ”€â”€ cpp/iss_main.cpp        standalone ISS runner
+â”‚   â”œâ”€â”€ sv/tb_dcache.sv         self-checking cache testbench
+â”‚   â””â”€â”€ sv/tb_soc.sv            SystemVerilog system testbench (xsim / GUI)
+â”œâ”€â”€ sw/bench/                   benchmark programs (assembly)
+â”œâ”€â”€ scripts/
+â”‚   â”œâ”€â”€ rvasm.py                two-pass assembler
+â”‚   â”œâ”€â”€ gen_random.py           constrained-random program generator
+â”‚   â”œâ”€â”€ pyiss.py                independent Python ISA model
+â”‚   â”œâ”€â”€ iss_diff.py             golden-model self-check
+â”‚   â”œâ”€â”€ expected.py             reference answers for the benchmarks
+â”‚   â”œâ”€â”€ run_regression.py       regression runner -> results/results.json
+â”‚   â”œâ”€â”€ make_plots.py           figures -> docs/images/
+â”‚   â””â”€â”€ update_readme.py        results tables -> README.md
+â”œâ”€â”€ fpga/create_project.tcl     Vivado project
+â”œâ”€â”€ docs/                       architecture notes and diagrams
+â””â”€â”€ .github/workflows/ci.yml    lint, unit test, regression, results on every push
 ```
 
 ---
@@ -367,3 +367,4 @@ FPGA / ASIC design, hardware acceleration and energy-efficient computer architec
 [github.com/faidfaisal](https://github.com/faidfaisal)
 
 Licensed under the [MIT License](LICENSE).
+

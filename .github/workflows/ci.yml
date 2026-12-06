@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Verilator and Python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator g++ make python3-matplotlib
+
+      - name: Lint RTL
+        run: make lint
+
+      - name: D-cache unit test
+        run: make test-cache
+
+      - name: Golden-model self-check
+        run: make iss-check
+
+      - name: Co-simulation regression, cache sweep, plots and README tables
+        run: |
+          make results SEEDS=100
+          cat results/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: |
+            results/
+            docs/images/*.png
+            README.md
