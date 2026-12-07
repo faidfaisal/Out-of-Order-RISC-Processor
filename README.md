@@ -442,12 +442,5 @@ This creates `vivado/ooo_risc.xpr` with `core_top` as the synthesis top and
 See [`docs/architecture.md`](docs/architecture.md) for signal-level detail.
 
 ---
-
-## Author
-
-**Faid Faisal**, B.E. Computer Engineering, Stony Brook University.
-FPGA / ASIC design, hardware acceleration and energy-efficient computer architecture.
-[github.com/faidfaisal](https://github.com/faidfaisal)
-
 Licensed under the [MIT License](LICENSE).
 
